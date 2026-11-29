@@ -105,7 +105,22 @@ export const ReservaConfirmacionPase: React.FC<ReservaConfirmacionPaseProps> = (
         {reservaActiva ? (
           <div className="space-y-4 text-xs">
             {/* TARJETA DESTACADA DE CONFIRMACIÓN DESCARGABLE .ICS AL FINALIZAR LOS 3 PASOS */}
-            <div className="bg-gradient-to-r from-emerald-950/70 via-[#0f172a] to-amber-950/40 p-3.5 rounded-xl border border-emerald-500/60 space-y-2.5 shadow-lg">
+            <div
+              onPointerMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty('--foil-x', `${((e.clientX - r.left) / Math.max(1, r.width)) * 100}%`);
+                e.currentTarget.style.setProperty('--foil-y', `${((e.clientY - r.top) / Math.max(1, r.height)) * 100}%`);
+              }}
+              className="group relative overflow-hidden bg-gradient-to-r from-emerald-950/70 via-[#0f172a] to-amber-950/40 p-3.5 rounded-xl border border-emerald-500/60 border-b-2 space-y-2.5 shadow-lg"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-15 group-hover:opacity-35 transition-opacity duration-300"
+                style={{
+                  background:
+                    'radial-gradient(260px circle at var(--foil-x, 50%) var(--foil-y, 50%), rgba(16,185,129,0.55), rgba(245,158,11,0.32) 45%, rgba(6,182,212,0.22) 75%, transparent 100%)',
+                }}
+              />
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[10px] font-black text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -121,7 +136,7 @@ export const ReservaConfirmacionPase: React.FC<ReservaConfirmacionPaseProps> = (
               <button
                 type="button"
                 onClick={handleDownloadIcsConfirmation}
-                className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-gray-950 font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition active:scale-95 cursor-pointer"
+                className="relative z-10 w-full py-2.5 px-3 rounded-xl border-b-2 border-emerald-700 bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-gray-950 font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition active:translate-y-0.5 cursor-pointer"
                 title="Descargar archivo universal de calendario (.ics)"
               >
                 <CalendarPlus className="w-4 h-4" />
